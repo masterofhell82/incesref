@@ -71,6 +71,8 @@ export async function middleware(req: NextRequest) {
 export const config = {
   matcher: [
     '/signin',
+    '/documentation/:path*',
+    '/admin/:path*',
     '/centers/cores/:path*',
     '/centers/employers/:path*',
     '/centers/scopes/:path*',

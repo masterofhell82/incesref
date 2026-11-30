@@ -44,6 +44,14 @@ export const getPersonById = (id: string) => `${Config.API_URL}/person/${id}`;
 // Roles
 export const roles = `${Config.API_URL}/roles`;
 
+// Documentation
+export const documentation = `${Config.API_URL}/documentation`;
+export const documentationSections = `${documentation}/sections`;
+export const documentationSection = (id: number) => `${documentationSections}/${id}`;
+export const documentationArticles = `${documentation}/articles`;
+export const documentationArticle = (id: number) => `${documentationArticles}/${id}`;
+export const documentationImages = `${documentation}/images`;
+
 // Preimpresos
 export const preimpresos = `${Config.API_URL}/preimpreso`;
 

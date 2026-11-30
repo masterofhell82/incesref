@@ -6,7 +6,13 @@ import { usePathname } from 'next/navigation';
 import { useSidebar } from '../context/SidebarContext';
 import { ChevronDownIcon, HorizontaLDots } from '../icons/index';
 import { RxDashboard } from 'react-icons/rx';
-import { LuFolderGit2, LuClipboardList, LuLayoutList, LuUsers } from 'react-icons/lu';
+import {
+  LuBookOpen,
+  LuFolderGit2,
+  LuClipboardList,
+  LuLayoutList,
+  LuUsers,
+} from 'react-icons/lu';
 import { PiCertificate, PiStudentDuotone, PiCertificateDuotone } from 'react-icons/pi';
 
 import { useSelector } from 'react-redux';
@@ -26,6 +32,11 @@ const navItems: NavItem[] = [
     name: 'Dashboard',
     icon: <RxDashboard size={20} />,
     path: '/dashboard',
+  },
+  {
+    name: 'Documentación',
+    icon: <LuBookOpen size={22} />,
+    path: '/documentation',
   },
   {
     name: 'Organizaciones',
@@ -213,7 +224,11 @@ const AppSidebar: React.FC = () => {
   const subMenuRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   // const isActive = (path: string) => path === pathname;
-  const isActive = useCallback((path: string) => path === pathname, [pathname]);
+  const isActive = useCallback(
+    (path: string) =>
+      path === pathname || (path === '/documentation' && pathname.startsWith('/documentation/')),
+    [pathname]
+  );
 
   useEffect(() => {
     // Check if the current path matches any submenu item
