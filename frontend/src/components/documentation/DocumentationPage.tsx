@@ -230,8 +230,10 @@ export default function DocumentationPage() {
   } | null>(null);
 
   const activeArticle = useMemo(
-    () =>
-      sections.flatMap((section) => section.articles).find((article) => article.slug === routeSlug),
+    () => {
+      const articles = sections.flatMap((section) => section.articles);
+      return routeSlug ? articles.find((article) => article.slug === routeSlug) : articles[0];
+    },
     [routeSlug, sections]
   );
   const activeSection = useMemo(
@@ -600,7 +602,7 @@ export default function DocumentationPage() {
                             <Link
                               href={`/documentation/${encodeURIComponent(article.slug)}`}
                               className={`focus-visible:outline-brand-500 flex min-h-9 items-center gap-2 rounded-md px-2.5 py-1.5 text-sm transition focus-visible:outline-2 ${
-                                article.slug === routeSlug
+                                article.id === activeArticle?.id
                                   ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 font-medium'
                                   : 'text-gray-600 hover:bg-gray-50 hover:text-gray-950 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
                               }`}
